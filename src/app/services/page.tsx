@@ -1,5 +1,6 @@
 import React from "react";
 import ServicePageClient from "@/components/ServicePageClient";
+import AllServicesContent from "@/components/service-pages/all-services";
 import servicePagesData from "@/data/servicePagesData.json";
 
 export const metadata = {
@@ -16,5 +17,9 @@ export default function AllServicesPage() {
     return null;
   }
 
-  return <ServicePageClient service={overview} />;
+  return (
+    <ServicePageClient service={overview}>
+      <AllServicesContent />
+    </ServicePageClient>
+  );
 }

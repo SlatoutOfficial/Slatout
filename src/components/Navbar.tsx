@@ -176,7 +176,7 @@ const resourcesChildren: MegaLink[] = [
 // --- Navbar Structure Mapping ---
 const navItemsData: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Services", menuType: "services", children: servicesChildren },
+  { label: "Services", href: "/services/", menuType: "services", children: servicesChildren },
   // { label: "Case Studies", menuType: "products", children: caseStudiesChildren },
   {
     label: "Insights",
@@ -324,7 +324,7 @@ export default function Navbar() {
                 onMouseEnter={() => handleMouseEnterTrigger(item.label, hasChildren)}
                 onMouseLeave={handleMouseLeaveTrigger}
               >
-                {item.href ? (
+                {item.href && !hasChildren ? (
                   <a
                     href={item.href}
                     onClick={() => setActiveRoute(item.label)}
@@ -345,6 +345,36 @@ export default function Navbar() {
                       />
                     )}
                     <span>{item.label}</span>
+                  </a>
+                ) : item.href && hasChildren ? (
+                  <a
+                    href={item.href}
+                    onClick={() => setActiveRoute(item.label)}
+                    style={{
+                      color: activeRoute === item.label || hoveredMenu === item.label ? themeAccent : undefined,
+                    }}
+                    className={`relative px-4 py-2 text-sm font-semibold transition-colors duration-200 flex items-center gap-1.5 rounded-full ${activeRoute === item.label || hoveredMenu === item.label ? "" : "text-gray-600 hover:text-[#1A1A24]"
+                      }`}
+                  >
+                    {activeRoute === item.label && (
+                      <motion.div
+                        layoutId="active-nav-pill"
+                        style={{
+                          backgroundColor: `${themeAccent}26`,
+                        }}
+                        className="absolute inset-0 rounded-full -z-10 transition-colors duration-300"
+                        transition={{ type: "spring", stiffness: 350, damping: 28 }}
+                      />
+                    )}
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      size={14}
+                      style={{
+                        color: activeRoute === item.label || hoveredMenu === item.label ? themeAccent : undefined,
+                      }}
+                      className={`transition-transform duration-300 ${activeRoute === item.label || hoveredMenu === item.label ? "rotate-180" : "text-gray-400"
+                        }`}
+                    />
                   </a>
                 ) : (
                   <button
@@ -522,7 +552,7 @@ export default function Navbar() {
 
                 return (
                   <div key={item.label} className="border-b border-gray-50 pb-2 last:border-0 last:pb-0">
-                    {item.href ? (
+                    {item.href && !hasChildren ? (
                       <a
                         href={item.href}
                         onClick={() => {
@@ -534,19 +564,36 @@ export default function Navbar() {
                       >
                         {item.label}
                       </a>
-                    ) : (
+                    ) : hasChildren ? (
                       <div>
-                        <button
-                          onClick={() => toggleAccordion(item.label)}
-                          className="w-full flex items-center justify-between text-base font-bold py-2 text-gray-800 text-left"
-                        >
-                          <span>{item.label}</span>
-                          <ChevronDown
-                            size={16}
-                            className={`text-gray-400 transition-transform duration-250 ${isExpanded ? "rotate-180 text-[#F97432]" : ""
-                              }`}
-                          />
-                        </button>
+                        <div className="flex items-center justify-between">
+                          {item.href ? (
+                            <a
+                              href={item.href}
+                              onClick={() => {
+                                setActiveRoute(item.label);
+                                setIsMobileOpen(false);
+                              }}
+                              className={`text-base font-bold flex items-center py-2 flex-1 ${activeRoute === item.label ? "text-[#F97432]" : "text-gray-800"
+                                }`}
+                            >
+                              {item.label}
+                            </a>
+                          ) : (
+                            <span className="text-base font-bold py-2 text-gray-800">{item.label}</span>
+                          )}
+                          <button
+                            onClick={() => toggleAccordion(item.label)}
+                            className="p-2 -mr-2"
+                            aria-label={`${isExpanded ? "Collapse" : "Expand"} ${item.label}`}
+                          >
+                            <ChevronDown
+                              size={16}
+                              className={`text-gray-400 transition-transform duration-250 ${isExpanded ? "rotate-180 text-[#F97432]" : ""
+                                }`}
+                            />
+                          </button>
+                        </div>
 
                         {/* Accordion children list */}
                         <AnimatePresence initial={false}>
@@ -606,7 +653,7 @@ export default function Navbar() {
                           )}
                         </AnimatePresence>
                       </div>
-                    )}
+                    ) : null}
                   </div>
                 );
               })}
