@@ -623,7 +623,7 @@ export default function SlatoutHero({ images = DEFAULT_IMAGES }) {
         return buf;
       }
       function playNote(n, vel = 1, pan = 0) {
-        if (!audio.on || !audio.ctx) return;
+        if (!audio.on || !audio.ctx || !heroVisible) return;
         const ctx = audio.ctx;
         if (audio.voice >= 2) return playTone(noteFreq(n), vel, pan);
         const src = ctx.createBufferSource();
@@ -668,7 +668,7 @@ export default function SlatoutHero({ images = DEFAULT_IMAGES }) {
         }
       }
       function snapSound() {
-        if (!audio.on || !audio.ctx) return;
+        if (!audio.on || !audio.ctx || !heroVisible) return;
         const ctx = audio.ctx, t = ctx.currentTime;
         const len = Math.floor(ctx.sampleRate * 0.22), b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
         for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);
@@ -685,6 +685,34 @@ export default function SlatoutHero({ images = DEFAULT_IMAGES }) {
 
       /* ---------- pointer ---------- */
       const ptr = { x: -999, y: -999, px: -999, py: -999, nx: 0, ny: 0, inside: false, down: false, type: 'mouse' };
+      let heroVisible = true;
+      const updateHeroVisible = () => {
+        const r = root.getBoundingClientRect();
+        heroVisible = r.bottom > 0 && r.top < window.innerHeight;
+        if (!heroVisible) {
+          ptr.inside = false;
+          havePrev = false;
+          drag.on = false;
+          stroke.recording = false;
+          root.classList.add('out');
+        }
+      };
+      if (typeof IntersectionObserver !== 'undefined') {
+        const heroIo = new IntersectionObserver(entries => {
+          heroVisible = entries[0]?.isIntersecting ?? true;
+          if (!heroVisible) {
+            ptr.inside = false;
+            havePrev = false;
+            drag.on = false;
+            stroke.recording = false;
+            root.classList.add('out');
+          }
+        }, { threshold: 0 });
+        heroIo.observe(root);
+        cleanups.push(() => heroIo.disconnect());
+      }
+      on(window, 'scroll', updateHeroVisible, { passive: true });
+      updateHeroVisible();
       const ray = new THREE.Raycaster();
       const zPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
       const ndc = new THREE.Vector2();
@@ -862,6 +890,13 @@ export default function SlatoutHero({ images = DEFAULT_IMAGES }) {
         }
       });
       on(window, 'pointermove', e => {
+        const targetInHero = e.target instanceof Node && root.contains(e.target);
+        if (!heroVisible || (!drag.on && !stroke.recording && !targetInHero)) {
+          ptr.inside = false;
+          havePrev = false;
+          root.classList.add('out');
+          return;
+        }
         setPtr(e); ptr.inside = true;
         uiHover = !!(e.target.closest && e.target.closest('a,button,.dock'));
         root.classList.remove('out');
@@ -888,7 +923,11 @@ export default function SlatoutHero({ images = DEFAULT_IMAGES }) {
       on(window, 'pointercancel', release);
       on(document, 'pointerleave', () => { ptr.inside = false; havePrev = false; root.classList.add('out'); });
       on(window, 'blur', () => { drag.on = false; });
-      on(window, 'wheel', e => { spinVel = clamp(spinVel + e.deltaY * 0.004, -6, 6); }, { passive: true });
+      on(window, 'wheel', e => {
+        if (!heroVisible) return;
+        if (e.target instanceof Node && !root.contains(e.target)) return;
+        spinVel = clamp(spinVel + e.deltaY * 0.004, -6, 6);
+      }, { passive: true });
 
       /* ---------- UI ---------- */
       const toastEl = $('#toast');
