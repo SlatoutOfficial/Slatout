@@ -360,4 +360,10 @@
   .planb .route-n li b {
     display: none;
   }
+  .planb .btn-plan {
+    white-space: normal;
+    text-align: center;
+    padding: 10px 18px;
+    max-width: 100%;
+  }
 }

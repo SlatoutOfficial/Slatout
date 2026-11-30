@@ -96,26 +96,31 @@ export default function TeamComparisonScene() {
     const updateFrame = () => {
       const time = reduceMotion ? 0 : (performance.now() - startedAt) / 1000;
       const copyBottom = copy.getBoundingClientRect().bottom - panel.getBoundingClientRect().top;
-      const bottomReserve = isMobile ? 84 : 0;
+      const bottomReserve = isMobile ? 74 : 0;
       const availableSceneHeight = isMobile
-        ? Math.max(80, height - copyBottom - bottomReserve)
+        ? Math.max(180, height - copyBottom - bottomReserve)
         : height - 68;
-      const areaX = isMobile ? 14 : width * 0.43;
-      const areaY = isMobile ? copyBottom + 8 : 34;
-      const areaWidth = isMobile ? width - 28 : width * 0.55;
+      const areaX = isMobile ? 12 : width * 0.43;
+      const areaY = isMobile ? copyBottom + 6 : 34;
+      const areaWidth = isMobile ? width - 24 : width * 0.55;
       const areaHeight = availableSceneHeight;
-      const cardWidth = isMobile ? Math.min(190, width * 0.5) : 284;
-      const cardHeight = isMobile ? 48 : 104;
+      const cardWidth = isMobile ? Math.min(168, Math.floor((areaWidth - 10) * 0.485)) : 284;
+      const cardHeight = isMobile
+        ? Math.min(44, Math.max(32, Math.floor((availableSceneHeight - 28) / 5.3)))
+        : 104;
       const stackSize = isMobile
-        ? Math.min(88, width * 0.24, availableSceneHeight * 0.52)
+        ? Math.min(76, width * 0.22, availableSceneHeight * 0.36)
         : Math.min(210, height * 0.27);
-      const centerX = isMobile ? width * 0.29 : width * 0.64;
+      const centerX = isMobile ? width * 0.22 : width * 0.64;
       const centerY = isMobile
         ? copyBottom + availableSceneHeight * 0.5
         : height * 0.56;
       const stackGap = isMobile
-        ? Math.min(6, Math.max(3, (availableSceneHeight - stackSize) / 9))
+        ? Math.min(8, Math.max(5, (availableSceneHeight - stackSize) / 11))
         : Math.min(26, height * 0.032);
+      const labelGap = isMobile
+        ? Math.min(22, Math.max(15, (availableSceneHeight - 18) / 9))
+        : stackGap;
 
       glow.style.setProperty("--g", smooth((progress - 0.35) / 0.5).toFixed(3));
       glow.style.setProperty("--gx", `${(centerX / width * 100).toFixed(1)}%`);
@@ -164,8 +169,8 @@ export default function TeamComparisonScene() {
 
         const label = labels[index];
         if (label) {
-          label.style.left = `${centerX + stackSize * 0.78}px`;
-          label.style.top = `${centerY - (index - 4.5) * stackGap - 10}px`;
+          label.style.left = `${isMobile ? centerX + stackSize * 0.72 : centerX + stackSize * 0.78}px`;
+          label.style.top = `${centerY - (index - 4.5) * labelGap - (isMobile ? 7 : 10)}px`;
           label.classList.toggle("on", amount > 0.95);
         }
       });

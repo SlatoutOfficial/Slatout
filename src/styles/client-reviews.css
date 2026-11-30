@@ -572,10 +572,11 @@
 
   .sx .cl {
     grid-template-columns: 1fr;
+    padding: clamp(50px, 8vh, 66px) 18px 24px;
   }
 
   .sx .rv-st {
-    height: clamp(300px, 90vw, 400px);
+    height: clamp(310px, 86vw, 390px);
   }
 
   .sx .rv-c {
@@ -590,7 +591,7 @@
 
   .sx .lw {
     max-height: 200px;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }
 

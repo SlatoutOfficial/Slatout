@@ -1629,7 +1629,7 @@ const CSS = `
 /* ---------- responsive ---------- */
 @media (max-width:1180px){.slh .grp{gap:0}.slh .dock{gap:8px}}
 @media (max-width:820px){
-  .slh .ui{padding-top:calc(var(--pad-y) + 52px + 12px)}
+  .slh .ui{padding-top:calc(clamp(18px,2.4vw,34px) + 60px + 16px)}
   .slh footer{flex-wrap:wrap;row-gap:14px;padding-bottom:62px}
   .slh .hud,.slh .hint{display:none}
   .slh .mid{right:var(--pad-x);max-width:none;gap:10px}
@@ -1652,6 +1652,7 @@ const CSS = `
   .slh .th-chip{min-width:122px}
 }
 @media (max-width:560px){
+  .slh .mid{bottom:calc(var(--pad-y) + 58px)}
   .slh .pill.big{padding:13px 18px 13px 22px;font-size:14px}
   .slh #bigger{position:absolute;z-index:6;right:var(--pad-x);bottom:var(--pad-y);height:46px;padding:0 16px 0 18px;font-size:13.5px}
 }
