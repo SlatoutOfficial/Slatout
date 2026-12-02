@@ -602,7 +602,7 @@ const CSS = `
   .ft .row{grid-template-columns:minmax(0,1fr)}.ft .go-b{justify-content:space-between;height:52px}
   .ft .gate{display:none}.ft .brd{padding:14px}.ft .fl span{font-size:.95rem}
   .ft .acts{flex-direction:column;width:100%}.ft .acts .btn{flex:none;width:100%}
-  .ft .cols{grid-template-columns:1fr}.ft .svl{grid-template-columns:1fr 1fr}
+  .ft .cols{grid-template-columns:1fr 1fr;column-gap:20px}.ft .cols>div:first-child,.ft .cols>div:last-child{grid-column:1/-1}.ft .svl{grid-template-columns:1fr 1fr}
   .ft .cord{right:16px;height:150px}.ft .cord small{display:none}
   .ft .btn{flex:1;justify-content:space-between}.ft .btn-g{justify-content:center}
   .ft .bar{flex-direction:column;align-items:flex-start}
