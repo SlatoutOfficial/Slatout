@@ -236,7 +236,7 @@ const SERVICES: ServiceItem[] = [
     panelId: "p7",
     num: "08",
     name: "Programmatic Advertising",
-    shortTag: "Reach the Right Audience, Everywhere They Are — Automatically",
+    shortTag: "Reach the Right Audience, Everywhere They Are, Automatically",
     stage: "Grow",
     stageLabel: "08 · Grow stage",
     t: "#DDEFFB",

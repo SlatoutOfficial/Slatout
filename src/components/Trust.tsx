@@ -108,7 +108,7 @@ export default function Trust() {
           />
           <FadeUp delay={0.1}>
             <p className="text-gray-500 text-xs sm:text-sm font-light leading-relaxed max-w-xl">
-              From corporate structuring and automated compliance auditing to high-performance systems engineering — Slatout manages your global growth operations.
+              From corporate structuring and automated compliance auditing to high-performance systems engineering, Slatout manages your global growth operations.
             </p>
           </FadeUp>
         </div>

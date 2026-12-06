@@ -21,7 +21,7 @@ export default function GlobalCTA() {
               Let&apos;s Build the Next Growth Engine for Your Business.
             </h2>
             <p className="type-body text-[15px] sm:text-[16px] text-gray-400 max-w-[480px]">
-              Book a strategy call — we&apos;ll map incorporation, platforms, and growth into one clear path.
+              Book a strategy call, and we&apos;ll map incorporation, platforms, and growth into one clear path.
             </p>
           </div>
 

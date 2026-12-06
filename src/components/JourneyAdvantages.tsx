@@ -288,9 +288,9 @@ export default function JourneyAdvantages() {
               Every service, one clear way of <em>working</em>
             </h2>
             <p>
-              One transparent five-step process behind all ten SLATOUT business services &mdash;
-              from company registration and websites to digital marketing and Virtual CFO &mdash; so
-              you always know what happens next.
+              One transparent five-step process behind all ten SLATOUT business services, from
+              company registration and websites to digital marketing and Virtual CFO, so you always
+              know what happens next.
             </p>
           </header>
 
@@ -310,8 +310,8 @@ export default function JourneyAdvantages() {
               <span className="nb">1</span>
               <h3>Tell us where you are</h3>
               <p>
-                Share your business stage &mdash; startup, SME or scaling company &mdash; and what
-                you need. The enquiry takes a minute and commits you to nothing.
+                Share your business stage (startup, SME or scaling company) and what you need. The
+                enquiry takes a minute and commits you to nothing.
               </p>
             </li>
             <li className="st">

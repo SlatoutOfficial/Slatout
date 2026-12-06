@@ -358,8 +358,8 @@ export default function ClientReviews() {
         </svg>
         <h2 className="s1" id="hd" ref={s1Ref}>
           Businesses with innovative products and standout services don&rsquo;t lose because of{" "}
-          <b>what they sell</b>. They <i>bleed in the gaps</i> between multiple separate vendors
-          &mdash; where your accountant never speaks to your marketer, your developer never sees your
+          <b>what they sell</b>. They <i>bleed in the gaps</i> between multiple separate vendors,
+          where your accountant never speaks to your marketer, your developer never sees your
           margins, your designer never hears a sales objection, your ad agency celebrates clicks
           while your pipeline stays empty, and{" "}
           <b>everyone owns a task while nobody owns the outcome.</b>
@@ -367,7 +367,7 @@ export default function ClientReviews() {
         <p className="s2" ref={s2Ref}>
           <b>SLATOUT</b> is India&rsquo;s all-in-one business solutions partner for startups, SMEs,
           and scaling companies. We replace multiple disconnected agencies with{" "}
-          <em>one accountable team</em> &mdash; uniting business registration, custom websites,
+          <em>one accountable team</em>, uniting business registration, custom websites,
           technology and AI automation, branding, digital marketing, e-commerce marketplace growth,
           B2B lead generation, legal compliance, and Virtual CFO financial governance into a single
           operating system built to scale revenue.
